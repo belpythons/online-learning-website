@@ -11,12 +11,22 @@ export const getProgress = (programId) => {
   const progress = localStorage.getItem(STORAGE_KEYS.PROGRESS);
   if (!progress) return { completedModules: [], completedCourses: [] };
   
-  const parsed = JSON.parse(progress);
-  return parsed[programId] || { completedModules: [], completedCourses: [] };
+  try {
+    const parsed = JSON.parse(progress);
+    return parsed[programId] || { completedModules: [], completedCourses: [] };
+  } catch (error) {
+    console.error('Error parsing learning progress from local storage:', error);
+    return { completedModules: [], completedCourses: [] };
+  }
 };
 
 export const saveProgress = (programId, moduleId = null, courseId = null) => {
-  const allProgress = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
+  let allProgress = {};
+  try {
+    allProgress = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
+  } catch (error) {
+    console.error('Error parsing learning progress from local storage:', error);
+  }
   
   if (!allProgress[programId]) {
     allProgress[programId] = { completedModules: [], completedCourses: [] };
@@ -43,7 +53,12 @@ export const calculateProgress = (programId, totalModules, totalCourses) => {
 
 // Certificate functions
 export const saveCertificate = (programId, certificateData) => {
-  const certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '{}');
+  let certificates = {};
+  try {
+    certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '{}');
+  } catch (error) {
+    console.error('Error parsing certificates from local storage:', error);
+  }
   certificates[programId] = {
     ...certificateData,
     earnedDate: new Date().toISOString(),
@@ -52,7 +67,12 @@ export const saveCertificate = (programId, certificateData) => {
 };
 
 export const getCertificate = (programId) => {
-  const certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '{}');
+  let certificates = {};
+  try {
+    certificates = JSON.parse(localStorage.getItem(STORAGE_KEYS.CERTIFICATES) || '{}');
+  } catch (error) {
+    console.error('Error parsing certificates from local storage:', error);
+  }
   return certificates[programId] || null;
 };
 
@@ -67,7 +87,12 @@ export const saveUserProfile = (userData) => {
 
 export const getUserProfile = () => {
   const profile = localStorage.getItem(STORAGE_KEYS.USER_PROFILE);
-  return profile ? JSON.parse(profile) : null;
+  try {
+    return profile ? JSON.parse(profile) : null;
+  } catch (error) {
+    console.error('Error parsing user profile from local storage:', error);
+    return null;
+  }
 };
 
 export const clearUserData = () => {
