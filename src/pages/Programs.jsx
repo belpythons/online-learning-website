@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -25,23 +25,33 @@ const Programs = () => {
   const { data: programs, loading, error, refetch } = useApi(programsApi.getAll);
 
   // Filter and sort programs
-  const filteredAndSortedPrograms = programs
-    ?.filter(program => 
-      program.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      program.description.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-    ?.sort((a, b) => {
-      switch (sortBy) {
-        case 'title':
-          return a.title.localeCompare(b.title);
-        case 'newest':
-          return b.id - a.id; // Assuming higher ID means newer
-        case 'popular':
-          return Math.random() - 0.5; // Random for demo purposes
-        default:
-          return 0;
-      }
-    }) || [];
+  // Optimization: Memoize the filtered and sorted programs list to avoid O(n log n)
+  // operations on every render, especially when the programs list is large.
+  // Extracted searchTerm.toLowerCase() outside the filter loop to prevent
+  // redundant string allocations and improve performance by O(n).
+  const filteredAndSortedPrograms = useMemo(() => {
+    if (!programs) return [];
+
+    const lowerSearchTerm = searchTerm.toLowerCase();
+
+    return programs
+      .filter(program =>
+        program.title.toLowerCase().includes(lowerSearchTerm) ||
+        program.description.toLowerCase().includes(lowerSearchTerm)
+      )
+      .sort((a, b) => {
+        switch (sortBy) {
+          case 'title':
+            return a.title.localeCompare(b.title);
+          case 'newest':
+            return b.id - a.id; // Assuming higher ID means newer
+          case 'popular':
+            return Math.random() - 0.5; // Random for demo purposes
+          default:
+            return 0;
+        }
+      });
+  }, [programs, searchTerm, sortBy]);
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
