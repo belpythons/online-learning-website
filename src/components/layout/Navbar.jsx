@@ -173,6 +173,8 @@ const Navbar = () => {
             <button
               onClick={toggleMobile}
               className="text-gray-700 dark:text-slate-300 hover:text-accent-500 p-2"
+              aria-label={isOpen ? "Close main menu" : "Open main menu"}
+              aria-expanded={isOpen}
             >
               <FontAwesomeIcon icon={isOpen ? faTimes : faBars} className="text-xl" />
             </button>
