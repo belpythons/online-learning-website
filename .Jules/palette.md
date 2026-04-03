@@ -1,0 +1,3 @@
+## 2025-04-03 - Added ARIA attributes to Navbar toggle button
+**Learning:** Found a missing `aria-label` and `aria-expanded` attributes on the icon-only mobile menu toggle button, which hindered accessibility for screen readers navigating the main site layout.
+**Action:** Ensure all interactive elements, particularly icon-only buttons, have context-aware `aria-label` and state-reflective `aria-expanded` attributes added.
