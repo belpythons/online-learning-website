@@ -118,6 +118,7 @@ const Footer = () => {
                 <input
                   type="email"
                   placeholder="Your email"
+                  aria-label="Email subscription"
                   className="flex-1 px-3 py-2 bg-gray-700 text-white text-sm rounded-l-lg border border-gray-600 focus:border-primary-500 focus:outline-none"
                 />
                 <button className="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm rounded-r-lg transition-colors duration-200">
