@@ -26,7 +26,19 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    console.error('API Error:', error.response?.data || error.message);
+    // 🛡️ SECURITY: Don't leak sensitive backend error data in production
+    if (import.meta.env.DEV) {
+      console.error('API Error:', error.response?.data || error.message);
+    } else {
+      console.error('API Error: An error occurred during the request.');
+
+      // Defense-in-depth: only sanitize 5xx Server Errors (where stack traces might leak)
+      // 4xx errors are client errors and often contain safe validation messages we need to display.
+      if (error.response && error.response.status >= 500 && error.response.data) {
+        error.response.data = { message: 'An internal server error occurred.' };
+      }
+    }
+
     return Promise.reject(error);
   }
 );
