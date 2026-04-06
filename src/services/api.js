@@ -26,7 +26,12 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    console.error('API Error:', error.response?.data || error.message);
+    // 🛡️ Security: Prevent leaking sensitive backend details in production logs
+    if (import.meta.env.DEV) {
+      console.error('API Error Details:', error.response?.data || error.message);
+    } else {
+      console.error('API Error:', error.message || 'An error occurred during the request');
+    }
     return Promise.reject(error);
   }
 );
