@@ -1,0 +1,3 @@
+## 2024-03-24 - React Routing Overhead
+**Learning:** In a single-page application, importing all route components directly at the top of the main file (e.g., `App.jsx`) forces the bundler to include them in the initial JavaScript chunk. This causes the app to download all pages upfront, severely increasing load times and Time-To-Interactive (TTI), particularly as the application grows.
+**Action:** Always implement route-level code splitting using `React.lazy` and `React.Suspense` for independent page views. This allows webpack/Vite to generate separate chunks for each route, ensuring the user only downloads the code necessary for the current page they are visiting.
