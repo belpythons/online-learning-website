@@ -26,7 +26,22 @@ api.interceptors.response.use(
     return response;
   },
   (error) => {
-    console.error('API Error:', error.response?.data || error.message);
+    // Sanitize sensitive data from error response to prevent leakage
+    if (error.response && error.response.data && typeof error.response.data === 'object') {
+      const sensitiveKeys = ['stack', 'stackTrace', 'password', 'token', 'secret'];
+      sensitiveKeys.forEach(key => {
+        if (key in error.response.data) {
+          delete error.response.data[key];
+        }
+      });
+    }
+
+    if (import.meta.env.DEV) {
+      console.error('API Error:', error.response?.data || error.message);
+    } else {
+      console.error('API Error: An error occurred during the request.');
+    }
+
     return Promise.reject(error);
   }
 );
