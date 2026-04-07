@@ -298,7 +298,7 @@ const Forum = () => {
                           </div>
                         </div>
                         <div className="flex space-x-2">
-                          <button className="text-gray-400 hover:text-primary-600">
+                          <button className="text-gray-400 hover:text-primary-600" aria-label="Like topic">
                             <FontAwesomeIcon icon={faThumbsUp} />
                           </button>
                         </div>
