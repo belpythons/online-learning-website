@@ -36,7 +36,10 @@ const FocusLayout = ({ children, sidebarContent, title }) => {
                     <div className="flex items-center gap-3">
                         <button
                             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                            className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-700 text-slate-600 dark:text-slate-300 transition-colors"
+                            className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-700 text-slate-600 dark:text-slate-300 transition-colors focus-visible:ring-2 focus-visible:ring-accent-500 focus:outline-none"
+                            aria-label={isSidebarOpen ? "Close sidebar" : "Open sidebar"}
+                            title={isSidebarOpen ? "Close sidebar" : "Open sidebar"}
+                            aria-expanded={isSidebarOpen}
                         >
                             <FontAwesomeIcon icon={isSidebarOpen ? faTimes : faBars} />
                         </button>
