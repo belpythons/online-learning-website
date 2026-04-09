@@ -42,7 +42,9 @@ export const ToastProvider = ({ children }) => {
                         <span className="text-sm font-medium">{toast.message}</span>
                         <button
                             onClick={() => removeToast(toast.id)}
-                            className="ml-2 hover:bg-white/20 rounded-full p-1 transition-colors"
+                            aria-label="Close toast"
+                            title="Close toast"
+                            className="ml-2 hover:bg-white/20 rounded-full p-1 transition-colors focus-visible:ring-2 focus-visible:ring-white/50 outline-none"
                         >
                             <FontAwesomeIcon icon={faTimes} className="text-xs" />
                         </button>
