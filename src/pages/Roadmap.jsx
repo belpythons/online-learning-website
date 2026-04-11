@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -62,29 +62,35 @@ const Roadmap = () => {
     return 'from-gray-500 to-gray-600';
   };
 
-  const filteredRoadmaps = roadmaps?.filter(roadmap => {
-    if (selectedCategory === 'all') return true;
-    const pathName = roadmap.career_path.toLowerCase();
-    
-    switch (selectedCategory) {
-      case 'web':
-        return pathName.includes('web') || pathName.includes('frontend') || pathName.includes('fullstack');
-      case 'mobile':
-        return pathName.includes('mobile');
-      case 'data':
-        return pathName.includes('data') || pathName.includes('scientist');
-      case 'devops':
-        return pathName.includes('devops');
-      case 'security':
-        return pathName.includes('security');
-      case 'design':
-        return pathName.includes('design') || pathName.includes('ui');
-      case 'ai':
-        return pathName.includes('machine') || pathName.includes('ai');
-      default:
-        return true;
-    }
-  }) || [];
+  // ⚡ Bolt Performance Optimization
+  // Wrap filteredRoadmaps calculation in useMemo to prevent recalculating on every re-render.
+  // It only re-evaluates when roadmaps or selectedCategory changes.
+  // Impact: Reduces re-renders and CPU usage when the component updates.
+  const filteredRoadmaps = useMemo(() => {
+    return roadmaps?.filter(roadmap => {
+      if (selectedCategory === 'all') return true;
+      const pathName = roadmap.career_path.toLowerCase();
+
+      switch (selectedCategory) {
+        case 'web':
+          return pathName.includes('web') || pathName.includes('frontend') || pathName.includes('fullstack');
+        case 'mobile':
+          return pathName.includes('mobile');
+        case 'data':
+          return pathName.includes('data') || pathName.includes('scientist');
+        case 'devops':
+          return pathName.includes('devops');
+        case 'security':
+          return pathName.includes('security');
+        case 'design':
+          return pathName.includes('design') || pathName.includes('ui');
+        case 'ai':
+          return pathName.includes('machine') || pathName.includes('ai');
+        default:
+          return true;
+      }
+    }) || [];
+  }, [roadmaps, selectedCategory]);
 
   if (error) {
     return (
