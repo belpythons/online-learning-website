@@ -37,6 +37,7 @@ const FocusLayout = ({ children, sidebarContent, title }) => {
                         <button
                             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                             className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-700 text-slate-600 dark:text-slate-300 transition-colors"
+                            aria-label="Toggle sidebar"
                         >
                             <FontAwesomeIcon icon={isSidebarOpen ? faTimes : faBars} />
                         </button>
