@@ -1,27 +1,29 @@
 import api from './api';
 
+// Security enhancement: encodeURIComponent is used on dynamic inputs to prevent HTTP Parameter Pollution (HPP) and Path Traversal
+
 // Roadmaps API
 export const roadmapsApi = {
   getAll: () => api.get('/roadmaps'),
-  getById: (id) => api.get(`/roadmaps/${id}`),
+  getById: (id) => api.get(`/roadmaps/${encodeURIComponent(id)}`),
 };
 
 // Topics API
 export const topicsApi = {
-  getByRoadmapId: (roadmapId) => api.get(`/topics/roadmap/${roadmapId}`),
-  getById: (id) => api.get(`/topics/${id}`),
+  getByRoadmapId: (roadmapId) => api.get(`/topics/roadmap/${encodeURIComponent(roadmapId)}`),
+  getById: (id) => api.get(`/topics/${encodeURIComponent(id)}`),
 };
 
 // Lessons API
 export const lessonsApi = {
-  getByTopicId: (topicId) => api.get(`/lessons/topic/${topicId}`),
-  getById: (id) => api.get(`/lessons/${id}`),
+  getByTopicId: (topicId) => api.get(`/lessons/topic/${encodeURIComponent(topicId)}`),
+  getById: (id) => api.get(`/lessons/${encodeURIComponent(id)}`),
 };
 
 // Progress API
 export const progressApi = {
   getAll: () => api.get('/progress'),
-  getByRoadmapId: (roadmapId) => api.get(`/progress/roadmap/${roadmapId}`),
+  getByRoadmapId: (roadmapId) => api.get(`/progress/roadmap/${encodeURIComponent(roadmapId)}`),
   markComplete: (lessonId) => api.post('/progress/complete', { lessonId }),
   markIncomplete: (lessonId) => api.post('/progress/incomplete', { lessonId }),
 };
@@ -29,23 +31,23 @@ export const progressApi = {
 // Notes API
 export const notesApi = {
   getAll: () => api.get('/notes'),
-  getByLessonId: (lessonId) => api.get(`/notes/lesson/${lessonId}`),
+  getByLessonId: (lessonId) => api.get(`/notes/lesson/${encodeURIComponent(lessonId)}`),
   create: (data) => api.post('/notes', data),
-  update: (id, data) => api.put(`/notes/${id}`, data),
-  delete: (id) => api.delete(`/notes/${id}`),
+  update: (id, data) => api.put(`/notes/${encodeURIComponent(id)}`, data),
+  delete: (id) => api.delete(`/notes/${encodeURIComponent(id)}`),
 };
 
 // Comments API
 export const commentsApi = {
-  getByLessonId: (lessonId) => api.get(`/comments/lesson/${lessonId}`),
+  getByLessonId: (lessonId) => api.get(`/comments/lesson/${encodeURIComponent(lessonId)}`),
   create: (data) => api.post('/comments', data),
-  update: (id, data) => api.put(`/comments/${id}`, data),
-  delete: (id) => api.delete(`/comments/${id}`),
+  update: (id, data) => api.put(`/comments/${encodeURIComponent(id)}`, data),
+  delete: (id) => api.delete(`/comments/${encodeURIComponent(id)}`),
 };
 
 // Search API
 export const searchApi = {
-  search: (query) => api.get(`/search?q=${query}`),
+  search: (query) => api.get(`/search?q=${encodeURIComponent(query)}`),
 };
 
 // Auth API
