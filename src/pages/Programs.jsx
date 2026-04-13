@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -25,23 +25,27 @@ const Programs = () => {
   const { data: programs, loading, error, refetch } = useApi(programsApi.getAll);
 
   // Filter and sort programs
-  const filteredAndSortedPrograms = programs
-    ?.filter(program => 
-      program.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      program.description.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-    ?.sort((a, b) => {
-      switch (sortBy) {
-        case 'title':
-          return a.title.localeCompare(b.title);
-        case 'newest':
-          return b.id - a.id; // Assuming higher ID means newer
-        case 'popular':
-          return Math.random() - 0.5; // Random for demo purposes
-        default:
-          return 0;
-      }
-    }) || [];
+  // ⚡ Bolt Optimization: Memoize expensive filtering and sorting of programs list.
+  // Reduces unnecessary string conversions and array iterations on every re-render.
+  const filteredAndSortedPrograms = useMemo(() => {
+    return programs
+      ?.filter(program =>
+        program.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        program.description.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      ?.sort((a, b) => {
+        switch (sortBy) {
+          case 'title':
+            return a.title.localeCompare(b.title);
+          case 'newest':
+            return b.id - a.id; // Assuming higher ID means newer
+          case 'popular':
+            return Math.random() - 0.5; // Random for demo purposes
+          default:
+            return 0;
+        }
+      }) || [];
+  }, [programs, searchTerm, sortBy]);
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
