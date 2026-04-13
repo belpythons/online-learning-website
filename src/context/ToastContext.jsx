@@ -43,6 +43,7 @@ export const ToastProvider = ({ children }) => {
                         <button
                             onClick={() => removeToast(toast.id)}
                             className="ml-2 hover:bg-white/20 rounded-full p-1 transition-colors"
+                            aria-label="Close notification"
                         >
                             <FontAwesomeIcon icon={faTimes} className="text-xs" />
                         </button>
