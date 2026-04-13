@@ -1,0 +1,4 @@
+## 2024-05-18 - Prevent Path Traversal and HPP in API Service
+**Vulnerability:** API routes constructed using template literals without URL encoding (e.g., ``/roadmaps/${id}``) are vulnerable to HTTP Parameter Pollution (HPP) and path traversal if user-supplied IDs contain unencoded special characters like `../` or `&`.
+**Learning:** These vulnerabilities existed because dynamic values such as `id` or `roadmapId` were interpolated directly into request URLs without sanitization. In API service files, data flows from user input directly into paths, creating an entry point for attacks.
+**Prevention:** Always wrap dynamic user input embedded in API endpoint URLs with `encodeURIComponent()` (e.g., ``/roadmaps/${encodeURIComponent(id)}``) to ensure characters are correctly encoded and interpreted strictly as data rather than control characters.
