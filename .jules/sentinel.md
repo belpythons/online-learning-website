@@ -1,0 +1,4 @@
+## 2024-05-24 - Missing Input Sanitization in API Service Endpoint Construction
+**Vulnerability:** Dynamic user inputs (like `id`, `roadmapId`, `topicId`, `lessonId`, and `query`) were directly interpolated into URL paths in `src/services/apiService.js` without sanitization.
+**Learning:** This pattern existed because standard JavaScript template literals were used for convenience without considering the security implications of HTTP Parameter Pollution (HPP) or path traversal attacks if the inputs contain special characters like `?`, `&`, `/`, or `..`.
+**Prevention:** Always wrap dynamic user inputs in `encodeURIComponent()` when constructing API endpoint URLs to ensure they are safely encoded.
