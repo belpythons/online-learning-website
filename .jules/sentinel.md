@@ -1,0 +1,4 @@
+## 2025-03-05 - Missing encodeURIComponent in API template literals
+**Vulnerability:** Path traversal and HTTP Parameter Pollution vulnerabilities where dynamic variables (`id`, `roadmapId`, `topicId`, `lessonId`, `query`) were directly injected into URLs (e.g. `/api/roadmaps/${id}`).
+**Learning:** The frontend assumed that downstream parameters would safely escape URL constraints, potentially allowing attackers to exploit path traversal if inputs like `../` or parameter pollution like `?foo=bar&foo=baz` were introduced in template literals without prior encoding. This creates a critical weakness for API interactions using string interpolation in modern JS frameworks.
+**Prevention:** Always wrap dynamic user inputs or route parameters in `encodeURIComponent()` when directly interpolating them into HTTP paths or query strings to ensure special characters are safely escaped before establishing API requests.
