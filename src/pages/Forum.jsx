@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -91,16 +91,19 @@ const Forum = () => {
     }
   ];
 
-  const filteredPosts = posts?.filter(post => {
-    const matchesSearch = !searchTerm || 
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.content.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesCategory = selectedCategory === 'all' || 
-      (forums && forums.some(forum => forum.id === post.forum_id && forum.title.toLowerCase().includes(selectedCategory)));
-    
-    return matchesSearch && matchesCategory;
-  }) || [];
+  const filteredPosts = useMemo(() => {
+    // ⚡ Bolt: Cache filtered posts to avoid expensive re-evaluation (nested .some) on every render
+    return posts?.filter(post => {
+      const matchesSearch = !searchTerm ||
+        post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        post.content.toLowerCase().includes(searchTerm.toLowerCase());
+
+      const matchesCategory = selectedCategory === 'all' ||
+        (forums && forums.some(forum => forum.id === post.forum_id && forum.title.toLowerCase().includes(selectedCategory)));
+
+      return matchesSearch && matchesCategory;
+    }) || [];
+  }, [posts, forums, searchTerm, selectedCategory]);
 
   const categories = [
     { id: 'all', name: 'Semua Diskusi', icon: faComments },
