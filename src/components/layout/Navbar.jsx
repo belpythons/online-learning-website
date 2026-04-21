@@ -95,6 +95,8 @@ const Navbar = () => {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={toggleDropdown}
+                aria-expanded={isDropdownOpen}
+                aria-haspopup="true"
                 className={`flex items-center space-x-1 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${location.pathname.startsWith('/forum')
                     ? 'text-accent-500 bg-accent-50 dark:bg-navy-800'
                     : 'text-gray-700 dark:text-slate-300 hover:text-accent-500 hover:bg-gray-50 dark:hover:bg-navy-800'
@@ -172,6 +174,8 @@ const Navbar = () => {
 
             <button
               onClick={toggleMobile}
+              aria-expanded={isOpen}
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
               className="text-gray-700 dark:text-slate-300 hover:text-accent-500 p-2"
             >
               <FontAwesomeIcon icon={isOpen ? faTimes : faBars} className="text-xl" />
