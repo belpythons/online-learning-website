@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBook,
@@ -58,7 +58,7 @@ const Documentaries = () => {
     },
   ];
 
-  const externalResources = [
+  const externalResources = useMemo(() => [
     {
       id: 1,
       title: "W3Schools HTML Tutorial",
@@ -147,19 +147,22 @@ const Documentaries = () => {
       icon: faDocker,
       color: "bg-blue-100 text-blue-500",
     },
-  ];
+  ], []);
 
-  const filteredResources = externalResources.filter((resource) => {
-    const matchesSearch =
-      !searchTerm ||
-      resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      resource.description.toLowerCase().includes(searchTerm.toLowerCase());
+  // Memoize filtered resources to prevent unnecessary recalculations on every render
+  const filteredResources = useMemo(() => {
+    return externalResources.filter((resource) => {
+      const matchesSearch =
+        !searchTerm ||
+        resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        resource.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesCategory =
-      selectedCategory === "all" || resource.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === "all" || resource.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
-  });
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchTerm, selectedCategory, externalResources]);
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
