@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBook,
@@ -58,7 +58,7 @@ const Documentaries = () => {
     },
   ];
 
-  const externalResources = [
+  const externalResources = useMemo(() => [
     {
       id: 1,
       title: "W3Schools HTML Tutorial",
@@ -147,9 +147,10 @@ const Documentaries = () => {
       icon: faDocker,
       color: "bg-blue-100 text-blue-500",
     },
-  ];
+  ], []);
 
-  const filteredResources = externalResources.filter((resource) => {
+  // Performance Optimization: Memoize the filtered array so it isn't recalculated on every render
+  const filteredResources = useMemo(() => externalResources.filter((resource) => {
     const matchesSearch =
       !searchTerm ||
       resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -159,7 +160,7 @@ const Documentaries = () => {
       selectedCategory === "all" || resource.category === selectedCategory;
 
     return matchesSearch && matchesCategory;
-  });
+  }), [externalResources, searchTerm, selectedCategory]);
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {

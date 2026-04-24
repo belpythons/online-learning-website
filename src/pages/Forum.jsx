@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -91,7 +91,8 @@ const Forum = () => {
     }
   ];
 
-  const filteredPosts = posts?.filter(post => {
+  // Performance Optimization: Memoize the filtered array so it isn't recalculated on every render
+  const filteredPosts = useMemo(() => posts?.filter(post => {
     const matchesSearch = !searchTerm || 
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       post.content.toLowerCase().includes(searchTerm.toLowerCase());
@@ -100,7 +101,7 @@ const Forum = () => {
       (forums && forums.some(forum => forum.id === post.forum_id && forum.title.toLowerCase().includes(selectedCategory)));
     
     return matchesSearch && matchesCategory;
-  }) || [];
+  }) || [], [posts, searchTerm, selectedCategory, forums]);
 
   const categories = [
     { id: 'all', name: 'Semua Diskusi', icon: faComments },
