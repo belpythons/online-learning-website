@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -62,7 +62,8 @@ const Roadmap = () => {
     return 'from-gray-500 to-gray-600';
   };
 
-  const filteredRoadmaps = roadmaps?.filter(roadmap => {
+  // Performance Optimization: Memoize the filtered array so it isn't recalculated on every render
+  const filteredRoadmaps = useMemo(() => roadmaps?.filter(roadmap => {
     if (selectedCategory === 'all') return true;
     const pathName = roadmap.career_path.toLowerCase();
     
@@ -84,7 +85,7 @@ const Roadmap = () => {
       default:
         return true;
     }
-  }) || [];
+  }) || [], [roadmaps, selectedCategory]);
 
   if (error) {
     return (
