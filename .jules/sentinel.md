@@ -1,0 +1,4 @@
+## 2024-04-24 - Unencoded Dynamic Inputs in API Service
+**Vulnerability:** Dynamic inputs like `id`, `roadmapId`, and `query` were interpolated directly into URL paths and queries without encoding in `src/services/apiService.js`, introducing risks for HTTP Parameter Pollution (HPP) and path traversal vulnerabilities.
+**Learning:** React/Axios doesn't automatically encode variables inserted into template literals for path constructions. Unsanitized strings with special characters (like `/`, `?`, or `&`) can inadvertently change the intended request path or overwrite parameters.
+**Prevention:** Always wrap dynamically interpolated values in URLs with `encodeURIComponent()` (e.g., `` \`/api/resource/${encodeURIComponent(id)}\` ``) to ensure they are strictly treated as data rather than control characters.
