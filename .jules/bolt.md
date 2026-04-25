@@ -1,0 +1,3 @@
+## 2025-04-25 - Prevent Recalculation in List Views
+**Learning:** The frontend application performs client-side data filtering and sorting in list view pages. Failing to wrap derived arrays with `useMemo` hooks causes expensive recalculations and unnecessary re-renders. Static configuration arrays inside the component also cause referential inequality on re-renders if used as dependencies.
+**Action:** Prioritize wrapping derived arrays with `useMemo` hooks with correct dependency arrays. Ensure that locally defined arrays/objects are moved outside the component body or also memoized.
