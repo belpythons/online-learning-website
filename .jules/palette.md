@@ -1,0 +1,3 @@
+## 2025-02-14 - Interactive Icon-Only Button Keyboard Accessibility
+**Learning:** The app's custom interactive icon-only elements (like mobile menus and theme toggles) frequently omit explicit focus rings, which harms keyboard accessibility as default browser outlines might be suppressed or have low contrast against custom backgrounds.
+**Action:** Always append `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500` to custom icon-only buttons to ensure clear keyboard navigation visibility, and ensure `aria-expanded` and `aria-label` are present for interactive menu toggles.
