@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -22,69 +22,71 @@ import SkeletonLoader from '../components/common/SkeletonLoader';
 import Button from '../components/common/Button';
 import { parseRoadmapSteps } from '../utils/helpers';
 
+const categories = [
+  { id: 'all', name: 'Semua', icon: faRoute },
+  { id: 'web', name: 'Web Development', icon: faCode },
+  { id: 'mobile', name: 'Mobile Development', icon: faMobile },
+  { id: 'data', name: 'Data Science', icon: faChartBar },
+  { id: 'devops', name: 'DevOps', icon: faServer },
+  { id: 'security', name: 'Security', icon: faShieldAlt },
+  { id: 'design', name: 'UI/UX Design', icon: faPalette },
+  { id: 'ai', name: 'AI/ML', icon: faRobot }
+];
+
+const getIconForPath = (pathName) => {
+  const name = pathName.toLowerCase();
+  if (name.includes('web') || name.includes('frontend') || name.includes('fullstack')) return faCode;
+  if (name.includes('mobile')) return faMobile;
+  if (name.includes('data') || name.includes('scientist')) return faChartBar;
+  if (name.includes('devops')) return faServer;
+  if (name.includes('security')) return faShieldAlt;
+  if (name.includes('design') || name.includes('ui')) return faPalette;
+  if (name.includes('machine') || name.includes('ai')) return faRobot;
+  return faLaptopCode;
+};
+
+const getColorForPath = (pathName) => {
+  const name = pathName.toLowerCase();
+  if (name.includes('web') || name.includes('frontend') || name.includes('fullstack')) return 'from-blue-500 to-blue-600';
+  if (name.includes('mobile')) return 'from-purple-500 to-purple-600';
+  if (name.includes('data') || name.includes('scientist')) return 'from-green-500 to-green-600';
+  if (name.includes('devops')) return 'from-orange-500 to-orange-600';
+  if (name.includes('security')) return 'from-red-500 to-red-600';
+  if (name.includes('design') || name.includes('ui')) return 'from-pink-500 to-pink-600';
+  if (name.includes('machine') || name.includes('ai')) return 'from-indigo-500 to-indigo-600';
+  return 'from-gray-500 to-gray-600';
+};
+
 const Roadmap = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   
   const { data: roadmaps, loading, error, refetch } = useApi(roadmapsApi.getAll);
 
-  const categories = [
-    { id: 'all', name: 'Semua', icon: faRoute },
-    { id: 'web', name: 'Web Development', icon: faCode },
-    { id: 'mobile', name: 'Mobile Development', icon: faMobile },
-    { id: 'data', name: 'Data Science', icon: faChartBar },
-    { id: 'devops', name: 'DevOps', icon: faServer },
-    { id: 'security', name: 'Security', icon: faShieldAlt },
-    { id: 'design', name: 'UI/UX Design', icon: faPalette },
-    { id: 'ai', name: 'AI/ML', icon: faRobot }
-  ];
+  const filteredRoadmaps = useMemo(() => {
+    return roadmaps?.filter(roadmap => {
+      if (selectedCategory === 'all') return true;
+      const pathName = roadmap.career_path.toLowerCase();
 
-  const getIconForPath = (pathName) => {
-    const name = pathName.toLowerCase();
-    if (name.includes('web') || name.includes('frontend') || name.includes('fullstack')) return faCode;
-    if (name.includes('mobile')) return faMobile;
-    if (name.includes('data') || name.includes('scientist')) return faChartBar;
-    if (name.includes('devops')) return faServer;
-    if (name.includes('security')) return faShieldAlt;
-    if (name.includes('design') || name.includes('ui')) return faPalette;
-    if (name.includes('machine') || name.includes('ai')) return faRobot;
-    return faLaptopCode;
-  };
-
-  const getColorForPath = (pathName) => {
-    const name = pathName.toLowerCase();
-    if (name.includes('web') || name.includes('frontend') || name.includes('fullstack')) return 'from-blue-500 to-blue-600';
-    if (name.includes('mobile')) return 'from-purple-500 to-purple-600';
-    if (name.includes('data') || name.includes('scientist')) return 'from-green-500 to-green-600';
-    if (name.includes('devops')) return 'from-orange-500 to-orange-600';
-    if (name.includes('security')) return 'from-red-500 to-red-600';
-    if (name.includes('design') || name.includes('ui')) return 'from-pink-500 to-pink-600';
-    if (name.includes('machine') || name.includes('ai')) return 'from-indigo-500 to-indigo-600';
-    return 'from-gray-500 to-gray-600';
-  };
-
-  const filteredRoadmaps = roadmaps?.filter(roadmap => {
-    if (selectedCategory === 'all') return true;
-    const pathName = roadmap.career_path.toLowerCase();
-    
-    switch (selectedCategory) {
-      case 'web':
-        return pathName.includes('web') || pathName.includes('frontend') || pathName.includes('fullstack');
-      case 'mobile':
-        return pathName.includes('mobile');
-      case 'data':
-        return pathName.includes('data') || pathName.includes('scientist');
-      case 'devops':
-        return pathName.includes('devops');
-      case 'security':
-        return pathName.includes('security');
-      case 'design':
-        return pathName.includes('design') || pathName.includes('ui');
-      case 'ai':
-        return pathName.includes('machine') || pathName.includes('ai');
-      default:
-        return true;
-    }
-  }) || [];
+      switch (selectedCategory) {
+        case 'web':
+          return pathName.includes('web') || pathName.includes('frontend') || pathName.includes('fullstack');
+        case 'mobile':
+          return pathName.includes('mobile');
+        case 'data':
+          return pathName.includes('data') || pathName.includes('scientist');
+        case 'devops':
+          return pathName.includes('devops');
+        case 'security':
+          return pathName.includes('security');
+        case 'design':
+          return pathName.includes('design') || pathName.includes('ui');
+        case 'ai':
+          return pathName.includes('machine') || pathName.includes('ai');
+        default:
+          return true;
+      }
+    }) || [];
+  }, [roadmaps, selectedCategory]);
 
   if (error) {
     return (
