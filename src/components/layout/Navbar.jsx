@@ -21,7 +21,7 @@ const Navbar = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const location = useLocation();
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { _theme, toggleTheme, isDark } = useTheme();
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -172,7 +172,8 @@ const Navbar = () => {
 
             <button
               onClick={toggleMobile}
-              className="text-gray-700 dark:text-slate-300 hover:text-accent-500 p-2"
+              className="text-gray-700 dark:text-slate-300 hover:text-accent-500 p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 rounded"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
               <FontAwesomeIcon icon={isOpen ? faTimes : faBars} className="text-xl" />
             </button>
