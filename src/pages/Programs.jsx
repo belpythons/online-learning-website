@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -18,6 +18,16 @@ import SkeletonLoader from '../components/common/SkeletonLoader';
 import Button from '../components/common/Button';
 import { truncateText } from '../utils/helpers';
 
+const programCategories = [
+  { name: 'Web Development', count: 3, color: 'bg-blue-100 text-blue-800' },
+  { name: 'Data Science', count: 2, color: 'bg-green-100 text-green-800' },
+  { name: 'Mobile Development', count: 1, color: 'bg-purple-100 text-purple-800' },
+  { name: 'DevOps', count: 1, color: 'bg-orange-100 text-orange-800' },
+  { name: 'Security', count: 1, color: 'bg-red-100 text-red-800' },
+  { name: 'Design', count: 1, color: 'bg-pink-100 text-pink-800' },
+  { name: 'Machine Learning', count: 1, color: 'bg-indigo-100 text-indigo-800' }
+];
+
 const Programs = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortBy, setSortBy] = useState('title');
@@ -25,23 +35,25 @@ const Programs = () => {
   const { data: programs, loading, error, refetch } = useApi(programsApi.getAll);
 
   // Filter and sort programs
-  const filteredAndSortedPrograms = programs
-    ?.filter(program => 
-      program.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      program.description.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-    ?.sort((a, b) => {
-      switch (sortBy) {
-        case 'title':
-          return a.title.localeCompare(b.title);
-        case 'newest':
-          return b.id - a.id; // Assuming higher ID means newer
-        case 'popular':
-          return Math.random() - 0.5; // Random for demo purposes
-        default:
-          return 0;
-      }
-    }) || [];
+  const filteredAndSortedPrograms = useMemo(() => {
+    return programs
+      ?.filter(program =>
+        program.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        program.description.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      ?.sort((a, b) => {
+        switch (sortBy) {
+          case 'title':
+            return a.title.localeCompare(b.title);
+          case 'newest':
+            return b.id - a.id; // Assuming higher ID means newer
+          case 'popular':
+            return Math.random() - 0.5; // Random for demo purposes
+          default:
+            return 0;
+        }
+      }) || [];
+  }, [programs, searchTerm, sortBy]);
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
@@ -50,16 +62,6 @@ const Programs = () => {
   const handleSortChange = (e) => {
     setSortBy(e.target.value);
   };
-
-  const programCategories = [
-    { name: 'Web Development', count: 3, color: 'bg-blue-100 text-blue-800' },
-    { name: 'Data Science', count: 2, color: 'bg-green-100 text-green-800' },
-    { name: 'Mobile Development', count: 1, color: 'bg-purple-100 text-purple-800' },
-    { name: 'DevOps', count: 1, color: 'bg-orange-100 text-orange-800' },
-    { name: 'Security', count: 1, color: 'bg-red-100 text-red-800' },
-    { name: 'Design', count: 1, color: 'bg-pink-100 text-pink-800' },
-    { name: 'Machine Learning', count: 1, color: 'bg-indigo-100 text-indigo-800' }
-  ];
 
   if (error) {
     return (
