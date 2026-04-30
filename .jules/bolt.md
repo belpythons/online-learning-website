@@ -1,0 +1,3 @@
+## 2025-02-14 - Optimize `filteredAndSortedPrograms` in Programs.jsx
+**Learning:** Found an unnecessary re-render bottleneck when dealing with list filtering and sorting in React. Specifically, the client-side list filtering code in `src/pages/Programs.jsx` (`filteredAndSortedPrograms`) was recalculating on every render, rather than taking advantage of React's `useMemo` to only execute when dependencies change.
+**Action:** Wrapped the computationally expensive list manipulation with `useMemo` using dependencies `[programs, searchTerm, sortBy]` to stop unnecessary re-renders.
