@@ -1,0 +1,3 @@
+## 2025-05-01 - Add focus visible styling to interactive elements
+**Learning:** Icon-only buttons and structural toggles (like theme switchers or menus) in this application often lack explicit visual focus indicators, making keyboard navigation difficult for screen reader users. Adding `focus-visible` utilities is an easy way to vastly improve keyboard accessibility.
+**Action:** When creating or updating interactive elements, consistently include explicit `focus-visible:outline-none focus-visible:ring-2` styles and verify using the `Tab` key.
