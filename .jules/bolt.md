@@ -1,0 +1,3 @@
+## 2024-05-24 - Hoist static constants before memoizing
+**Learning:** When using `useMemo` in React components, it's crucial to identify and hoist static constants (like configuration arrays or static lists) outside the component body. If left inside, they are recreated on every render and fail referential equality checks, which can either unnecessarily trigger `useMemo` recalculations (if included in dependencies) or cause unnecessary allocations.
+**Action:** Before applying `useMemo` to an expensive computation, always check the component body for static arrays, objects, or variables that do not depend on component state or props, and move them outside the component definition.
