@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBook,
@@ -26,18 +26,7 @@ import ErrorMessage from "../components/common/ErrorMessage";
 import SkeletonLoader from "../components/common/SkeletonLoader";
 import Button from "../components/common/Button";
 
-const Documentaries = () => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
-
-  const {
-    data: documentaries,
-    loading,
-    error,
-    refetch,
-  } = useApi(documentariesApi.getAll);
-
-  const categories = [
+const categories = [
     { id: "all", name: "All Resources", icon: faBook },
     { id: "html", name: "HTML", icon: faHtml5, color: "text-orange-600" },
     { id: "css", name: "CSS", icon: faCss3Alt, color: "text-blue-600" },
@@ -58,7 +47,7 @@ const Documentaries = () => {
     },
   ];
 
-  const externalResources = [
+const externalResources = [
     {
       id: 1,
       title: "W3Schools HTML Tutorial",
@@ -149,17 +138,33 @@ const Documentaries = () => {
     },
   ];
 
-  const filteredResources = externalResources.filter((resource) => {
-    const matchesSearch =
-      !searchTerm ||
-      resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      resource.description.toLowerCase().includes(searchTerm.toLowerCase());
+const Documentaries = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-    const matchesCategory =
-      selectedCategory === "all" || resource.category === selectedCategory;
+  const {
+    data: documentaries,
+    loading,
+    error,
+    refetch,
+  } = useApi(documentariesApi.getAll);
 
-    return matchesSearch && matchesCategory;
-  });
+
+
+  // ⚡ Bolt: Memoize filtered resources to prevent recalculation on every render
+  const filteredResources = useMemo(() => {
+    return externalResources.filter((resource) => {
+      const matchesSearch =
+        !searchTerm ||
+        resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        resource.description.toLowerCase().includes(searchTerm.toLowerCase());
+
+      const matchesCategory =
+        selectedCategory === "all" || resource.category === selectedCategory;
+
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchTerm, selectedCategory]);
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
