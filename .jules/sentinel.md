@@ -1,0 +1,5 @@
+## 2024-05-05 - Unencoded URI Parameters in API Service
+
+**Vulnerability:** HTTP Parameter Pollution (HPP) and potential Path Traversal risks due to directly interpolating unencoded dynamic user inputs (e.g., `id`, `query`) into API URL strings in `src/services/apiService.js`.
+**Learning:** In frontend API services constructed with Axios/fetch, injecting unsanitized input directly into template literals for URL paths or queries leaves endpoints vulnerable to injection. For instance, a search query containing `?` or `&` could alter the intended API request parameters, or an ID containing `../` could lead to traversing the backend's route structure.
+**Prevention:** Always wrap dynamic user inputs used in URL paths or query string construction with `encodeURIComponent()` to ensure the input is treated as data, not as control characters or path separators.
