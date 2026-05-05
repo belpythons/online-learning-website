@@ -1,0 +1,3 @@
+## 2025-01-28 - Avoid Recreating Static Arrays in React Components
+**Learning:** Static arrays defined inside a React functional component body are recreated on every single render, which can cause referential equality checks to fail when passed to hooks like `useMemo` or child components. Also, computing derived state (like a filtered array) on every render is inefficient for larger lists.
+**Action:** Always move static, unchanging data structures (like configuration arrays or static lists) completely outside the component body. Use `useMemo` for derived lists that depend on state variables, ensuring the list is only recalculated when its dependencies change.
