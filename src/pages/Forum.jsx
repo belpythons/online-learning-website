@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -27,6 +27,71 @@ import SkeletonLoader from '../components/common/SkeletonLoader';
 import Button from '../components/common/Button';
 import { formatDate, truncateText } from '../utils/helpers';
 
+const communityLinks = [
+  {
+    name: 'Telegram Group',
+    icon: faTelegram,
+    url: 'https://t.me/example',
+    members: '2.5K+',
+    description: 'Chat real-time dengan developer lainnya',
+    color: 'bg-blue-500'
+  },
+  {
+    name: 'Discord Server',
+    icon: faDiscord,
+    url: 'https://discord.gg/example',
+    members: '1.8K+',
+    description: 'Voice chat dan screen sharing untuk coding session',
+    color: 'bg-indigo-500'
+  },
+  {
+    name: 'WhatsApp Group',
+    icon: faWhatsapp,
+    url: 'https://chat.whatsapp.com/example',
+    members: '500+',
+    description: 'Diskusi ringan dan sharing tips programming',
+    color: 'bg-green-500'
+  }
+];
+
+const recentTopics = [
+  {
+    id: 1,
+    title: 'Cara deploy aplikasi React ke Vercel?',
+    author: 'Andi Developer',
+    replies: 12,
+    views: 156,
+    lastActivity: '2 jam lalu',
+    category: 'React'
+  },
+  {
+    id: 2,
+    title: 'Best practice untuk REST API dengan Node.js',
+    author: 'Sari Backend',
+    replies: 8,
+    views: 89,
+    lastActivity: '4 jam lalu',
+    category: 'Backend'
+  },
+  {
+    id: 3,
+    title: 'Tutorial CSS Grid vs Flexbox',
+    author: 'Budi Frontend',
+    replies: 15,
+    views: 234,
+    lastActivity: '1 hari lalu',
+    category: 'CSS'
+  }
+];
+
+const categories = [
+  { id: 'all', name: 'Semua Diskusi', icon: faComments },
+  { id: 'web', name: 'Web Development', icon: faRocket },
+  { id: 'data', name: 'Data Science', icon: faQuestionCircle },
+  { id: 'frontend', name: 'Frontend', icon: faUsers },
+  { id: 'backend', name: 'Backend', icon: faUsers }
+];
+
 const Forum = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
@@ -34,81 +99,18 @@ const Forum = () => {
   const { data: forums, loading: forumsLoading, error: forumsError } = useApi(forumsApi.getAll);
   const { data: posts, loading: postsLoading, error: postsError } = useApi(postsApi.getAll);
 
-  const communityLinks = [
-    {
-      name: 'Telegram Group',
-      icon: faTelegram,
-      url: 'https://t.me/example',
-      members: '2.5K+',
-      description: 'Chat real-time dengan developer lainnya',
-      color: 'bg-blue-500'
-    },
-    {
-      name: 'Discord Server',
-      icon: faDiscord,
-      url: 'https://discord.gg/example', 
-      members: '1.8K+',
-      description: 'Voice chat dan screen sharing untuk coding session',
-      color: 'bg-indigo-500'
-    },
-    {
-      name: 'WhatsApp Group',
-      icon: faWhatsapp,
-      url: 'https://chat.whatsapp.com/example',
-      members: '500+',
-      description: 'Diskusi ringan dan sharing tips programming',
-      color: 'bg-green-500'
-    }
-  ];
+  const filteredPosts = useMemo(() => {
+    return posts?.filter(post => {
+      const matchesSearch = !searchTerm ||
+        post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        post.content.toLowerCase().includes(searchTerm.toLowerCase());
 
-  const recentTopics = [
-    {
-      id: 1,
-      title: 'Cara deploy aplikasi React ke Vercel?',
-      author: 'Andi Developer',
-      replies: 12,
-      views: 156,
-      lastActivity: '2 jam lalu',
-      category: 'React'
-    },
-    {
-      id: 2,
-      title: 'Best practice untuk REST API dengan Node.js',
-      author: 'Sari Backend',
-      replies: 8,
-      views: 89,
-      lastActivity: '4 jam lalu', 
-      category: 'Backend'
-    },
-    {
-      id: 3,
-      title: 'Tutorial CSS Grid vs Flexbox',
-      author: 'Budi Frontend',
-      replies: 15,
-      views: 234,
-      lastActivity: '1 hari lalu',
-      category: 'CSS'
-    }
-  ];
+      const matchesCategory = selectedCategory === 'all' ||
+        (forums && forums.some(forum => forum.id === post.forum_id && forum.title.toLowerCase().includes(selectedCategory)));
 
-  const filteredPosts = posts?.filter(post => {
-    const matchesSearch = !searchTerm || 
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.content.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesCategory = selectedCategory === 'all' || 
-      (forums && forums.some(forum => forum.id === post.forum_id && forum.title.toLowerCase().includes(selectedCategory)));
-    
-    return matchesSearch && matchesCategory;
-  }) || [];
-
-  const categories = [
-    { id: 'all', name: 'Semua Diskusi', icon: faComments },
-    { id: 'web', name: 'Web Development', icon: faRocket },
-    { id: 'data', name: 'Data Science', icon: faQuestionCircle },
-    { id: 'frontend', name: 'Frontend', icon: faUsers },
-    { id: 'backend', name: 'Backend', icon: faUsers }
-  ];
+      return matchesSearch && matchesCategory;
+    }) || [];
+  }, [posts, searchTerm, selectedCategory, forums]);
 
   return (
     <div className="min-h-screen bg-gray-50">
