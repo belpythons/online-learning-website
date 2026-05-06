@@ -1,0 +1,3 @@
+## 2024-05-06 - Interactive Element Accessibility in Global Navigation
+**Learning:** Disclosure widgets (like mobile menus and dropdowns) in global navigation often lack `aria-expanded` attributes, making their state opaque to screen readers. Additionally, icon-only buttons frequently lack explicit focus rings, rendering them inaccessible to keyboard users.
+**Action:** Always include `aria-expanded` on any interactive disclosure widget and ensure explicit `focus-visible` styles (e.g., `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500`) are applied to all interactive elements, particularly icon-only buttons.
