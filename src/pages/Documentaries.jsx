@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBook,
@@ -26,6 +26,27 @@ import ErrorMessage from "../components/common/ErrorMessage";
 import SkeletonLoader from "../components/common/SkeletonLoader";
 import Button from "../components/common/Button";
 
+const categories = [
+  { id: "all", name: "All Resources", icon: faBook },
+  { id: "html", name: "HTML", icon: faHtml5, color: "text-orange-600" },
+  { id: "css", name: "CSS", icon: faCss3Alt, color: "text-blue-600" },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    icon: faJsSquare,
+    color: "text-yellow-600",
+  },
+  { id: "python", name: "Python", icon: faPython, color: "text-green-600" },
+  { id: "react", name: "React", icon: faReact, color: "text-cyan-600" },
+  { id: "node", name: "Node.js", icon: faNodeJs, color: "text-green-500" },
+  {
+    id: "database",
+    name: "Database",
+    icon: faDatabase,
+    color: "text-purple-600",
+  },
+];
+
 const Documentaries = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -36,27 +57,6 @@ const Documentaries = () => {
     error,
     refetch,
   } = useApi(documentariesApi.getAll);
-
-  const categories = [
-    { id: "all", name: "All Resources", icon: faBook },
-    { id: "html", name: "HTML", icon: faHtml5, color: "text-orange-600" },
-    { id: "css", name: "CSS", icon: faCss3Alt, color: "text-blue-600" },
-    {
-      id: "javascript",
-      name: "JavaScript",
-      icon: faJsSquare,
-      color: "text-yellow-600",
-    },
-    { id: "python", name: "Python", icon: faPython, color: "text-green-600" },
-    { id: "react", name: "React", icon: faReact, color: "text-cyan-600" },
-    { id: "node", name: "Node.js", icon: faNodeJs, color: "text-green-500" },
-    {
-      id: "database",
-      name: "Database",
-      icon: faDatabase,
-      color: "text-purple-600",
-    },
-  ];
 
   const externalResources = [
     {
@@ -149,17 +149,19 @@ const Documentaries = () => {
     },
   ];
 
-  const filteredResources = externalResources.filter((resource) => {
-    const matchesSearch =
-      !searchTerm ||
-      resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      resource.description.toLowerCase().includes(searchTerm.toLowerCase());
+  const filteredResources = useMemo(() => {
+    return externalResources.filter((resource) => {
+      const matchesSearch =
+        !searchTerm ||
+        resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        resource.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesCategory =
-      selectedCategory === "all" || resource.category === selectedCategory;
+      const matchesCategory =
+        selectedCategory === "all" || resource.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
-  });
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchTerm, selectedCategory]);
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
