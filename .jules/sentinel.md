@@ -1,0 +1,4 @@
+## 2025-02-27 - Fix Unsafe URL Construction in API Service
+**Vulnerability:** Unsanitized dynamic user input (e.g., `id`, `roadmapId`, `query`) was concatenated directly into API endpoint URLs via template literals in `src/services/apiService.js`, exposing the application to Path Traversal and HTTP Parameter Pollution (HPP) vulnerabilities.
+**Learning:** Developers frequently construct URL paths and query parameters using template literals without realizing that special characters (like `/`, `?`, `&`) in the input can alter the intended URL structure or bypass validation on the backend.
+**Prevention:** Always wrap dynamic user inputs within template literals for URL construction with `encodeURIComponent()` to ensure characters are safely encoded and interpreted as data, not as URL control characters.
