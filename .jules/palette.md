@@ -1,0 +1,3 @@
+## 2024-05-23 - Interactive Disclosure Widgets & Icon-only Focus Rings
+**Learning:** Global navigation elements, mobile menus, and interactive dropdowns often lack `aria-expanded` attributes, making it difficult for screen readers to understand their state. Furthermore, icon-only buttons frequently miss explicit focus rings, hampering keyboard navigation.
+**Action:** Always include `aria-expanded` for interactive disclosure widgets to communicate state to screen readers. For interactive icon-only elements, ensure they include explicit focus rings like `focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500` to comply with keyboard accessibility standards.
