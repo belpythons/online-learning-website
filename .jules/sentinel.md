@@ -1,0 +1,4 @@
+## 2024-05-07 - HPP and Path Traversal in API Client
+**Vulnerability:** HTTP Parameter Pollution (HPP) and Path Traversal risks in frontend API client due to raw interpolation of variables like `id`, `roadmapId`, and `query` into URL paths and search params.
+**Learning:** React frontend routes often forget to URL-encode user input before injecting it into backend fetch calls. This could allow users to break the URL structure or inject malicious payloads (e.g. `../../` or `?param=value`) that hit unexpected API endpoints.
+**Prevention:** Always wrap dynamic user input with `encodeURIComponent()` when constructing API endpoints using template literals in `apiService.js` and other API clients.
