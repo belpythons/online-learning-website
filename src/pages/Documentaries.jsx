@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBook,
@@ -25,6 +25,97 @@ import LoadingSpinner from "../components/common/LoadingSpinner";
 import ErrorMessage from "../components/common/ErrorMessage";
 import SkeletonLoader from "../components/common/SkeletonLoader";
 import Button from "../components/common/Button";
+
+const externalResources = [
+  {
+    id: 1,
+    title: "W3Schools HTML Tutorial",
+    description: "Complete HTML tutorial with examples and exercises",
+    url: "https://www.w3schools.com/html/",
+    category: "html",
+    type: "Tutorial",
+    difficulty: "Beginner",
+    icon: faHtml5,
+    color: "bg-orange-100 text-orange-600",
+  },
+  {
+    id: 2,
+    title: "W3Schools CSS Tutorial",
+    description: "Learn CSS from basic to advanced with interactive examples",
+    url: "https://www.w3schools.com/css/",
+    category: "css",
+    type: "Tutorial",
+    difficulty: "Beginner",
+    icon: faCss3Alt,
+    color: "bg-blue-100 text-blue-600",
+  },
+  {
+    id: 3,
+    title: "JavaScript Guide - MDN",
+    description: "Comprehensive JavaScript documentation and guide",
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    category: "javascript",
+    type: "Documentation",
+    difficulty: "Intermediate",
+    icon: faJsSquare,
+    color: "bg-yellow-100 text-yellow-600",
+  },
+  {
+    id: 4,
+    title: "Python Official Tutorial",
+    description: "Official Python tutorial from python.org",
+    url: "https://docs.python.org/3/tutorial/",
+    category: "python",
+    type: "Official Docs",
+    difficulty: "Beginner",
+    icon: faPython,
+    color: "bg-green-100 text-green-600",
+  },
+  {
+    id: 5,
+    title: "React Documentation",
+    description: "Official React documentation and learning resources",
+    url: "https://react.dev/",
+    category: "react",
+    type: "Official Docs",
+    difficulty: "Intermediate",
+    icon: faReact,
+    color: "bg-cyan-100 text-cyan-600",
+  },
+  {
+    id: 6,
+    title: "Node.js Getting Started",
+    description: "Official Node.js guides and API documentation",
+    url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+    category: "node",
+    type: "Official Docs",
+    difficulty: "Intermediate",
+    icon: faNodeJs,
+    color: "bg-green-100 text-green-500",
+  },
+  {
+    id: 7,
+    title: "SQL Tutorial - W3Schools",
+    description: "Learn SQL for database management",
+    url: "https://www.w3schools.com/sql/",
+    category: "database",
+    type: "Tutorial",
+    difficulty: "Beginner",
+    icon: faDatabase,
+    color: "bg-purple-100 text-purple-600",
+  },
+  {
+    id: 8,
+    title: "Docker Get Started",
+    description: "Official Docker tutorial and documentation",
+    url: "https://docs.docker.com/get-started/",
+    category: "devops",
+    type: "Official Docs",
+    difficulty: "Intermediate",
+    icon: faDocker,
+    color: "bg-blue-100 text-blue-500",
+  },
+];
 
 const Documentaries = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -58,108 +149,19 @@ const Documentaries = () => {
     },
   ];
 
-  const externalResources = [
-    {
-      id: 1,
-      title: "W3Schools HTML Tutorial",
-      description: "Complete HTML tutorial with examples and exercises",
-      url: "https://www.w3schools.com/html/",
-      category: "html",
-      type: "Tutorial",
-      difficulty: "Beginner",
-      icon: faHtml5,
-      color: "bg-orange-100 text-orange-600",
-    },
-    {
-      id: 2,
-      title: "W3Schools CSS Tutorial",
-      description: "Learn CSS from basic to advanced with interactive examples",
-      url: "https://www.w3schools.com/css/",
-      category: "css",
-      type: "Tutorial",
-      difficulty: "Beginner",
-      icon: faCss3Alt,
-      color: "bg-blue-100 text-blue-600",
-    },
-    {
-      id: 3,
-      title: "JavaScript Guide - MDN",
-      description: "Comprehensive JavaScript documentation and guide",
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
-      category: "javascript",
-      type: "Documentation",
-      difficulty: "Intermediate",
-      icon: faJsSquare,
-      color: "bg-yellow-100 text-yellow-600",
-    },
-    {
-      id: 4,
-      title: "Python Official Tutorial",
-      description: "Official Python tutorial from python.org",
-      url: "https://docs.python.org/3/tutorial/",
-      category: "python",
-      type: "Official Docs",
-      difficulty: "Beginner",
-      icon: faPython,
-      color: "bg-green-100 text-green-600",
-    },
-    {
-      id: 5,
-      title: "React Documentation",
-      description: "Official React documentation and learning resources",
-      url: "https://react.dev/",
-      category: "react",
-      type: "Official Docs",
-      difficulty: "Intermediate",
-      icon: faReact,
-      color: "bg-cyan-100 text-cyan-600",
-    },
-    {
-      id: 6,
-      title: "Node.js Getting Started",
-      description: "Official Node.js guides and API documentation",
-      url: "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
-      category: "node",
-      type: "Official Docs",
-      difficulty: "Intermediate",
-      icon: faNodeJs,
-      color: "bg-green-100 text-green-500",
-    },
-    {
-      id: 7,
-      title: "SQL Tutorial - W3Schools",
-      description: "Learn SQL for database management",
-      url: "https://www.w3schools.com/sql/",
-      category: "database",
-      type: "Tutorial",
-      difficulty: "Beginner",
-      icon: faDatabase,
-      color: "bg-purple-100 text-purple-600",
-    },
-    {
-      id: 8,
-      title: "Docker Get Started",
-      description: "Official Docker tutorial and documentation",
-      url: "https://docs.docker.com/get-started/",
-      category: "devops",
-      type: "Official Docs",
-      difficulty: "Intermediate",
-      icon: faDocker,
-      color: "bg-blue-100 text-blue-500",
-    },
-  ];
+  const filteredResources = useMemo(() => {
+    return externalResources.filter((resource) => {
+      const matchesSearch =
+        !searchTerm ||
+        resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        resource.description.toLowerCase().includes(searchTerm.toLowerCase());
 
-  const filteredResources = externalResources.filter((resource) => {
-    const matchesSearch =
-      !searchTerm ||
-      resource.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      resource.description.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesCategory =
+        selectedCategory === "all" || resource.category === selectedCategory;
 
-    const matchesCategory =
-      selectedCategory === "all" || resource.category === selectedCategory;
-
-    return matchesSearch && matchesCategory;
-  });
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchTerm, selectedCategory]);
 
   const getDifficultyColor = (difficulty) => {
     switch (difficulty) {
