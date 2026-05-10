@@ -1,0 +1,3 @@
+## 2024-05-10 - Accessibility Attributes for Nav Disclosure Widgets
+**Learning:** Icon-only interactive elements and disclosure widgets like mobile menus or dropdowns lack implicit state communication to screen readers and clear keyboard focus states by default.
+**Action:** Always ensure disclosure widgets include `aria-expanded` attributes, and icon-only buttons have explicit focus rings (e.g. `focus-visible:ring-2`) and aria-labels.
