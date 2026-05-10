@@ -1,0 +1,4 @@
+## 2024-05-10 - Secure API Service Endpoints against HTTP Parameter Pollution and Path Traversal
+**Vulnerability:** Dynamic variables were interpolated directly into template literals for API endpoints without encoding, which could allow malicious users to inject special characters to manipulate the URL path (Path Traversal) or add additional query parameters (HTTP Parameter Pollution).
+**Learning:** It is crucial to always encode user-supplied or dynamic input when constructing URLs, even for internal API calls, to prevent injection attacks that alter the intended request structure.
+**Prevention:** Use `encodeURIComponent()` consistently for all dynamic path segments and query parameters within template literals when building API requests.
