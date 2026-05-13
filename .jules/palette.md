@@ -1,0 +1,3 @@
+## 2024-05-14 - [Disclosure and Focus States]
+**Learning:** The application's navigation components systematically lack screen reader state communication (missing `aria-expanded`) on interactive disclosure widgets and lack visible keyboard focus rings on icon-only buttons.
+**Action:** Always verify disclosure widgets include dynamic `aria-expanded` attributes and icon-only buttons have explicit `focus-visible` utility classes for keyboard accessibility.
