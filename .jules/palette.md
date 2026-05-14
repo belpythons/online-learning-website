@@ -1,0 +1,3 @@
+## 2024-05-14 - Navbar Interactive Elements Focus States
+**Learning:** Found an accessibility pattern where interactive icon-only elements (like theme toggles and mobile menus) in this app's components lacked explicit focus rings and proper ARIA labels/states, making keyboard navigation difficult and screen reader experience poor.
+**Action:** When working on navigation or header components, always ensure icon-only buttons include explicit focus rings (`focus-visible:ring-2 focus-visible:ring-accent-500`) and appropriate ARIA attributes (`aria-label`, `aria-expanded`, `aria-haspopup`) to communicate state to screen readers.
