@@ -91,17 +91,6 @@ const Forum = () => {
     }
   ];
 
-  const filteredPosts = posts?.filter(post => {
-    const matchesSearch = !searchTerm || 
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.content.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesCategory = selectedCategory === 'all' || 
-      (forums && forums.some(forum => forum.id === post.forum_id && forum.title.toLowerCase().includes(selectedCategory)));
-    
-    return matchesSearch && matchesCategory;
-  }) || [];
-
   const categories = [
     { id: 'all', name: 'Semua Diskusi', icon: faComments },
     { id: 'web', name: 'Web Development', icon: faRocket },
