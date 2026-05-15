@@ -1,0 +1,3 @@
+## 2024-05-15 - Optimize derived list state with useMemo and remove unused calculations
+**Learning:** Derived array filtering (like `filteredResources` and `filteredRoadmaps`) inside components can cause expensive recalculations on every render if not memoized, particularly in list views. Additionally, unused derived state (like `filteredPosts` in `Forum.jsx`) should be removed rather than optimized to avoid unnecessary computation entirely.
+**Action:** Always verify if a derived list is actually used before optimizing it. If used, wrap the filtering logic in `useMemo` to prevent recalculations. If unused, remove it.
